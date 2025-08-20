@@ -1,6 +1,23 @@
-function EditProductForm() {
+import { useState } from "react";
+
+function EditProductForm({ initialValue, onSubmit }) {
+  const [_formData, _setFormData] = useState({ ...initialValue });
+
+  const _handleChange = (e) => {
+    let { name, value } = e.target;
+    _setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const _handleSubmit = (e) => {
+    e.preventDefault();
+    onSubmit(_formData);
+  };
+
   return (
-    <form className="product-form">
+    <form className="product-form" onSubmit={_handleSubmit}>
       <h1>Edit Product Form</h1>
       <div className="input-container">
         <label>
@@ -10,7 +27,8 @@ function EditProductForm() {
             name="name"
             type="text"
             placeholder="Enter name here"
-            onChange={() => {}}
+            onChange={_handleChange}
+            defaultValue={initialValue.name}
           />
         </label>
       </div>
@@ -22,7 +40,8 @@ function EditProductForm() {
             name="image"
             type="text"
             placeholder="Enter image url here"
-            onChange={() => {}}
+            onChange={_handleChange}
+            defaultValue={initialValue.image}
           />
         </label>
       </div>
@@ -34,7 +53,8 @@ function EditProductForm() {
             name="price"
             type="number"
             placeholder="Enter price here"
-            onChange={() => {}}
+            onChange={_handleChange}
+            defaultValue={initialValue.price}
           />
         </label>
       </div>
@@ -46,9 +66,10 @@ function EditProductForm() {
             name="description"
             type="text"
             placeholder="Enter description here"
-            onChange={() => {}}
+            onChange={_handleChange}
             rows={4}
             cols={30}
+            defaultValue={initialValue.description}
           />
         </label>
       </div>
